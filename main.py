@@ -39,8 +39,13 @@ def renderHomePage():
 def work():
     global list
     global rng
+    print("HERE1")
     if request.method == 'POST':
         url_dw = request.form['url']
+        video = YouTube(url_dw)
+        video_streams = video.streams
+        print(video_streams)
+        print(video)
         y='https://www.youtube.com/watch'
         if y in url_dw:
             list=fetch(url_dw)
@@ -91,4 +96,4 @@ def receive():
             return render_template('success.html', vid=video,path=save_at)
 
 if __name__== '__main__':
-    app.run(debug='true')
+    app.run(debug='true', port = 5055)
